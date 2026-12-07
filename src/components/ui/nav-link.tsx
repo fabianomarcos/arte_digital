@@ -27,7 +27,7 @@ export function NavLink({
       activeProps={
         disableActive
           ? { className: 'text-fg-muted after:scale-x-0' }
-          : { className: 'text-primary-hover after:scale-x-100' }
+          : { className: 'text-primary after:scale-x-100' }
       }
       inactiveProps={{
         className: 'text-fg-muted after:scale-x-0',
