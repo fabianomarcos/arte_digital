@@ -1,13 +1,29 @@
-import type { ComponentType, PropsWithChildren } from 'react'
-import { MarketplaceLayout } from '@/app/layouts/marketplace-layout'
-import NTFCatalog from '@/features/ntf-catalog/components/ntf-catalog'
+import { HeroBanner } from '../components/hero-banner'
+import { MarketplaceSidebar } from '../components/marketplace-sidebar'
+import { NFTToolbar } from '../components/ntf-toolbar'
+import { NFTGrid } from '../components/ntf-grid'
 
 export function HomePage() {
-  const Layout = MarketplaceLayout as ComponentType<PropsWithChildren>
-
   return (
-    <Layout>
-      <NTFCatalog />
-    </Layout>
+    <div className="">
+      <HeroBanner />
+
+      <section aria-labelledby="nft-catalog-title">
+        <h2 id="nft-catalog-title" className="sr-only">
+          Catálogo de NFTs
+        </h2>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <aside aria-label="Filtros do catálogo">
+            <MarketplaceSidebar />
+          </aside>
+
+          <div className="min-w-0 space-y-6">
+            <NFTToolbar />
+            <NFTGrid />
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
