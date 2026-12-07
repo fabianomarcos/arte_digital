@@ -13,8 +13,8 @@ export function MarketplaceHeader() {
   const navigate = useNavigate()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#3a2920] bg-[#130d0b]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-17 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-primary/30 bg-bg backdrop-blur-md">
+      <div className="mx-auto flex h-14 items-center justify-between gap-4">
         <button
           type="button"
           aria-label="Abrir menu"
@@ -27,7 +27,7 @@ export function MarketplaceHeader() {
         <NavLink
           disableActive
           to="/"
-          className="shrink-0 font-mono text-sm font-bold tracking-widest text-[#eee4d7]"
+          className="shrink-0 text-sm font-bold tracking-widest text-fg"
         >
           KURIO
         </NavLink>
@@ -44,7 +44,7 @@ export function MarketplaceHeader() {
             type="button"
             aria-label="Abrir busca"
             onClick={() => setSearchOpen(!searchOpen)}
-            className="rounded-md p-2 text-[#eee4d7] hover:bg-[#2a1c16]"
+            className="rounded-md p-2 text-fg hover:bg-[#2a1c16]"
           >
             {searchOpen ? <X size={19} /> : <Search size={19} />}
           </button>
@@ -52,7 +52,7 @@ export function MarketplaceHeader() {
           <Link
             to="/cart"
             aria-label="Carrinho"
-            className="relative rounded-md p-2 text-[#eee4d7] hover:bg-[#2a1c16]"
+            className="relative rounded-md p-2 text-fg hover:bg-[#2a1c16]"
           >
             <ShoppingCart size={19} />
           </Link>
