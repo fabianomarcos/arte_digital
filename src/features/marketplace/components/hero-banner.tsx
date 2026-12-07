@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -7,7 +6,6 @@ import { Button } from '@/components/ui/button'
 import monkey1 from '@/assets/images/monkey_1.png'
 import monkey2 from '@/assets/images/monkey_2.png'
 import monkey3 from '@/assets/images/monkey_3.png'
-import { AppButton } from '@/components/ui/app-button'
 import { LinkButton } from '@/components/ui/link-button'
 
 const banners = [
