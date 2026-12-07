@@ -9,16 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as MarketplaceRouteImport } from './routes/_marketplace'
 import { Route as CartRouteImport } from './routes/cart'
-import { Route as CreatorsRouteImport } from './routes/creators'
-import { Route as LearnRouteImport } from './routes/learn'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as MarketplaceIndexRouteImport } from './routes/_marketplace.index'
+import { Route as MarketplaceCreatorsRouteImport } from './routes/_marketplace.creators'
+import { Route as MarketplaceLearnRouteImport } from './routes/_marketplace.learn'
+import { Route as MarketplaceMarketplaceRouteImport } from './routes/_marketplace.marketplace'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/_marketplace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -26,83 +26,87 @@ const CartRoute = CartRouteImport.update({
   path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CreatorsRoute = CreatorsRouteImport.update({
-  id: '/creators',
-  path: '/creators',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarketplaceRoute = MarketplaceRouteImport.update({
+const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceCreatorsRoute = MarketplaceCreatorsRouteImport.update({
+  id: '/creators',
+  path: '/creators',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceLearnRoute = MarketplaceLearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => MarketplaceRoute,
+} as any)
+const MarketplaceMarketplaceRoute = MarketplaceMarketplaceRouteImport.update({
   id: '/marketplace',
   path: '/marketplace',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MarketplaceRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof MarketplaceIndexRoute
   '/cart': typeof CartRoute
-  '/creators': typeof CreatorsRoute
-  '/learn': typeof LearnRoute
   '/login': typeof LoginRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/creators': typeof MarketplaceCreatorsRoute
+  '/learn': typeof MarketplaceLearnRoute
+  '/marketplace': typeof MarketplaceMarketplaceRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/cart': typeof CartRoute
-  '/creators': typeof CreatorsRoute
-  '/learn': typeof LearnRoute
   '/login': typeof LoginRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/creators': typeof MarketplaceCreatorsRoute
+  '/learn': typeof MarketplaceLearnRoute
+  '/marketplace': typeof MarketplaceMarketplaceRoute
+  '/': typeof MarketplaceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_marketplace': typeof MarketplaceRouteWithChildren
   '/cart': typeof CartRoute
-  '/creators': typeof CreatorsRoute
-  '/learn': typeof LearnRoute
   '/login': typeof LoginRoute
-  '/marketplace': typeof MarketplaceRoute
+  '/_marketplace/creators': typeof MarketplaceCreatorsRoute
+  '/_marketplace/learn': typeof MarketplaceLearnRoute
+  '/_marketplace/marketplace': typeof MarketplaceMarketplaceRoute
+  '/_marketplace/': typeof MarketplaceIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cart' | '/creators' | '/learn' | '/login' | '/marketplace'
+  fullPaths: '/' | '/cart' | '/login' | '/creators' | '/learn' | '/marketplace'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cart' | '/creators' | '/learn' | '/login' | '/marketplace'
+  to: '/cart' | '/login' | '/creators' | '/learn' | '/marketplace' | '/'
   id:
     | '__root__'
-    | '/'
+    | '/_marketplace'
     | '/cart'
-    | '/creators'
-    | '/learn'
     | '/login'
-    | '/marketplace'
+    | '/_marketplace/creators'
+    | '/_marketplace/learn'
+    | '/_marketplace/marketplace'
+    | '/_marketplace/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  MarketplaceRoute: typeof MarketplaceRouteWithChildren
   CartRoute: typeof CartRoute
-  CreatorsRoute: typeof CreatorsRoute
-  LearnRoute: typeof LearnRoute
   LoginRoute: typeof LoginRoute
-  MarketplaceRoute: typeof MarketplaceRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_marketplace': {
+      id: '/_marketplace'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof MarketplaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -112,20 +116,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/creators': {
-      id: '/creators'
-      path: '/creators'
-      fullPath: '/creators'
-      preLoaderRoute: typeof CreatorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -133,23 +123,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/marketplace': {
-      id: '/marketplace'
+    '/_marketplace/': {
+      id: '/_marketplace/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof MarketplaceIndexRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/_marketplace/creators': {
+      id: '/_marketplace/creators'
+      path: '/creators'
+      fullPath: '/creators'
+      preLoaderRoute: typeof MarketplaceCreatorsRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/_marketplace/learn': {
+      id: '/_marketplace/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof MarketplaceLearnRouteImport
+      parentRoute: typeof MarketplaceRoute
+    }
+    '/_marketplace/marketplace': {
+      id: '/_marketplace/marketplace'
       path: '/marketplace'
       fullPath: '/marketplace'
-      preLoaderRoute: typeof MarketplaceRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof MarketplaceMarketplaceRouteImport
+      parentRoute: typeof MarketplaceRoute
     }
   }
 }
 
+interface MarketplaceRouteChildren {
+  MarketplaceCreatorsRoute: typeof MarketplaceCreatorsRoute
+  MarketplaceLearnRoute: typeof MarketplaceLearnRoute
+  MarketplaceMarketplaceRoute: typeof MarketplaceMarketplaceRoute
+  MarketplaceIndexRoute: typeof MarketplaceIndexRoute
+}
+
+const MarketplaceRouteChildren: MarketplaceRouteChildren = {
+  MarketplaceCreatorsRoute: MarketplaceCreatorsRoute,
+  MarketplaceLearnRoute: MarketplaceLearnRoute,
+  MarketplaceMarketplaceRoute: MarketplaceMarketplaceRoute,
+  MarketplaceIndexRoute: MarketplaceIndexRoute,
+}
+
+const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(
+  MarketplaceRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  MarketplaceRoute: MarketplaceRouteWithChildren,
   CartRoute: CartRoute,
-  CreatorsRoute: CreatorsRoute,
-  LearnRoute: LearnRoute,
   LoginRoute: LoginRoute,
-  MarketplaceRoute: MarketplaceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

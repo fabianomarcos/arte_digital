@@ -1,10 +1,28 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import { App } from './App.tsx'
+import { RouterProvider } from '@tanstack/react-router'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import { router } from '@/app/router'
+import { AppProviders } from '@/app/providers/app-provider'
+
+import './index.css'
+
+async function enableMocking() {
+  if (import.meta.env.DEV) {
+    const { worker } = await import('@/mocks/browser')
+
+    await worker.start({
+      onUnhandledFrame: 'bypass',
+    })
+  }
+}
+
+enableMocking().then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <AppProviders>
+        <RouterProvider router={router} />
+      </AppProviders>
+    </StrictMode>,
+  )
+})
