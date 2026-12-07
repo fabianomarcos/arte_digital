@@ -7,22 +7,26 @@ import { Button } from '@/components/ui/button'
 import monkey1 from '@/assets/images/monkey_1.png'
 import monkey2 from '@/assets/images/monkey_2.png'
 import monkey3 from '@/assets/images/monkey_3.png'
+import { AppButton } from '@/components/ui/app-button'
+import { LinkButton } from '@/components/ui/link-button'
 
 const banners = [
   {
     id: 1,
     eyebrow: 'Bem-vindo à Kurio',
-    title: 'Seja dono do futuro da arte digital',
+    title: 'Seja dono do futuro',
+    title_2: 'da arte digital',
     description:
-      'Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet..',
+      'Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet.',
     image: monkey1,
     imageAlt: 'Personagem de arte digital da coleção Kurio',
-    buttonText: 'Explorar NFTs',
+    buttonText: 'Explorar',
   },
-  /*{
+  {
     id: 2,
     eyebrow: 'Arte sem limites',
-    title: 'Descubra novas formas de expressão',
+    title: 'Descubra novas formas',
+    title_2: 'de expressão',
     description:
       'Explore coleções digitais únicas e encontre obras que representam seu estilo.',
     image: monkey2,
@@ -32,13 +36,14 @@ const banners = [
   {
     id: 3,
     eyebrow: 'Sua próxima coleção',
-    title: 'A arte digital está em suas mãos',
+    title: 'A arte digital',
+    title_2: 'está em suas mãos',
     description:
       'Conheça artistas, descubra tendências e encontre sua próxima obra favorita.',
     image: monkey3,
     imageAlt: 'Personagem de arte digital da terceira coleção',
     buttonText: 'Conhecer mercado',
-  },*/
+  },
 ]
 
 const INTERVAL = 6000
@@ -102,43 +107,47 @@ export function HeroBanner() {
       onFocus={() => setIsPaused(true)}
       className="
         relative overflow-hidden rounded-xl
-        bg-bg
-
+        bg-bg pb-14 pl-10
       "
     >
       <div
-        className="flex w-full max-w-290 min-h-[28.125] items-center justify-between gap-8 pl-10"
+        className="flex justify-between"
         aria-live={isPaused ? 'polite' : 'off'}
         aria-atomic="true"
       >
-        <div className="flex flex-1 flex-col items-start">
+        <div className="flex flex-1 flex-col justify-center items-start gap-8">
           <span className="text-sm font-medium text-fg-accent">
-            {activeBanner.eyebrow} bem vindo
+            {activeBanner.eyebrow}
           </span>
 
           <h1
             className="
-              max-w-xl text-3xl font-bold
-              uppercase leading-tight text-fg
+              max-w-xl text-3xl font-bold font-heading
+              uppercase leading-2 text-fg
               sm:text-4xl
             "
           >
             {activeBanner.title}
           </h1>
 
-          <p className="max-w-md text-sm leading-relaxed text-fg-secondary">
-            {activeBanner.description}
-          </p>
-
-          <Link
-            to="/marketplace"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-primary-fg transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          <h1
+            className="
+              max-w-xl text-3xl font-bold font-heading
+              uppercase leading- text-fg
+              sm:text-4xl
+            "
           >
-            {activeBanner.buttonText}
-          </Link>
+            {activeBanner.title_2}
+          </h1>
+
+          <span className="max-w-md text-sm leading-relaxed text-fg-secondary">
+            {activeBanner.description}
+          </span>
+
+          <LinkButton to="/marketplace">{activeBanner.buttonText}</LinkButton>
         </div>
 
-        <div className="min-w-0 overflow-hidden rounded-xl">
+        <div className="w-full max-w-100 max-h-100 overflow-hidden rounded-xl">
           <img
             key={activeBanner.id}
             src={activeBanner.image}
