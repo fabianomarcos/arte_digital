@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 
@@ -35,7 +35,7 @@ export function AppButton({
       disabled={disabled || loading}
       onClick={onClick}
       className={cn(
-        'gap-2 cursor-pointer bg-bg-primary px-3 py-2 text-xs font-semibold text-[#1a100b] transition-colors hover:bg-opacity-80 sm:px-4 sm:text-sm',
+        'gap-2 cursor-pointer bg-primary px-3 py-2 text-xs font-semibold text-color-link transition-colors hover:bg-opacity-80 sm:px-4 sm:text-sm',
         'hover:bg-primary-hover',
         className,
       )}

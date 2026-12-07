@@ -1,5 +1,5 @@
 import { Link, type LinkProps } from '@tanstack/react-router'
-import { cn } from '@/lib/utils'
+import { cn } from '@/app/lib/utils'
 
 type NavLinkProps = LinkProps & {
   children: React.ReactNode
