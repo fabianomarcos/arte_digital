@@ -9,9 +9,10 @@ export const nftKeys = {
   list: (filters: NFTFilters) => [...nftKeys.lists(), filters] as const,
 }
 
-export function useNfts(filters: NFTFilters = {}) {
+export function useNfts(filters: NFTFilters = {} as NFTFilters) {
   return useQuery({
-    queryKey: nftKeys.list(filters),
+    queryKey: ['nfts', filters],
     queryFn: () => nftService.getAll(filters),
+    placeholderData: (previousData) => previousData,
   })
 }
