@@ -71,11 +71,13 @@ export function NftSidebar({
         onChange={onNetworksChange}
       />
 
+      <FeaturedNft />
+
       {activeCount > 0 && (
         <button
           type="button"
           onClick={onClear}
-          className="w-full text-left text-xs font-medium
+          className="w-full text-left text-xs font-medium pt-9
             text-primary transition-colors hover:text-primary-hover
             focus-visible:outline-none focus-visible:ring-2
             focus-visible:ring-ring"
@@ -83,8 +85,6 @@ export function NftSidebar({
           Limpar todos os filtros
         </button>
       )}
-
-      <FeaturedNft />
     </div>
   )
 

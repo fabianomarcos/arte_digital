@@ -3,12 +3,14 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 import { HeroBanner } from '../components/hero-banner'
 import { NftSidebar } from '../components/sidebar/nft-sidebar'
 import { NFTToolbar } from '../components/ntf-toolbar'
-import { NFTGrid } from '../components/ntf-grid'
+import { PromoBanners } from '../components/promo-banners'
+import { NFTCatalogHeader } from '../../nft-catalog/components/nft-catalog-header'
+import { NFTGrid } from '@/features/nft-catalog/components/ntf-grid'
 
 import type { MarketplaceFilters } from '../types/marketplace'
+
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
-import { PromoBanners } from '../components/promo-banners'
 
 const DEFAULT_FILTERS: MarketplaceFilters = {
   categories: [],
@@ -101,8 +103,19 @@ export function HomePage() {
         </div>
 
         <div className="min-w-0 space-y-6">
-          <NFTToolbar
+          <NFTCatalogHeader
+            activeTab={filters.sort === 'trending' ? 'trending' : 'all'}
             sort={filters.sort}
+            onTabChange={(tab) => {
+              updateFilters({
+                sort:
+                  tab === 'trending'
+                    ? 'trending'
+                    : tab === 'newest'
+                      ? 'recent'
+                      : 'recent',
+              })
+            }}
             onSortChange={(sort) => updateFilters({ sort })}
           />
 
