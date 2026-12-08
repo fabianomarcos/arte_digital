@@ -1,6 +1,7 @@
 import { useNfts } from '@/features/nft-catalog/hooks/use-nfts'
 
 import type { MarketplaceFilters } from '../types/marketplace'
+import { NftPagination } from './ntf-pagination'
 
 interface NFTGridProps {
   filters: MarketplaceFilters
@@ -74,32 +75,11 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
         ))}
       </div>
 
-      <nav
-        aria-label="Paginação dos NFTs"
-        className="mt-8 flex items-center justify-between gap-4"
-      >
-        <button
-          type="button"
-          disabled={filters.page <= 1}
-          onClick={() => onPageChange(filters.page - 1)}
-          className="rounded-md border border-border px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Anterior
-        </button>
-
-        <span className="text-sm text-fg-secondary" aria-live="polite">
-          Página {data.page} de {data.totalPages}
-        </span>
-
-        <button
-          type="button"
-          disabled={filters.page >= data.totalPages}
-          onClick={() => onPageChange(filters.page + 1)}
-          className="rounded-md border border-border px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Próxima
-        </button>
-      </nav>
+      <NftPagination
+        page={data.page}
+        totalPages={data.totalPages}
+        onPageChange={onPageChange}
+      />
     </section>
   )
 }
