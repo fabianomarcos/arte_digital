@@ -9,6 +9,7 @@ export interface NFT {
   name: string
   description: string
   image: string
+  badge: string | null
 
   price: number
   currency: 'ETH' | 'MATIC' | 'SOL'
