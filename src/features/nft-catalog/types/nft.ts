@@ -24,11 +24,26 @@ export interface NFT {
   createdAt: string
 }
 
+export type NFTCategory =
+  | 'digital-art'
+  | 'photography'
+  | 'music'
+  | '3d-art'
+  | 'collectibles'
+  | 'generative'
+  | 'games'
+  | 'subscriptions'
+  | 'utility'
+
+export type NFTSort = 'recent' | 'newest' | 'trending'
+
 export interface NFTFilters {
-  search?: string
-  category?: string
-  page?: number
-  limit?: number
+  categories: NFTCategory[]
+  minPrice: number
+  maxPrice: number
+  sort: NFTSort
+  page: number
+  limit: number
 }
 
 export interface NFTResponse {
