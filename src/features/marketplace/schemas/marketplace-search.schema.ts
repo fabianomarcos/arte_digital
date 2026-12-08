@@ -7,7 +7,7 @@ const DEFAULT_FILTERS: MarketplaceFilters = {
   maxPrice: 12.3,
   sort: 'recent',
   page: 1,
-  limit: 12,
+  limit: 9,
 }
 
 export function validateMarketplaceSearch(
@@ -24,7 +24,7 @@ export function validateMarketplaceSearch(
       1,
       Math.floor(parseNumber(search.page, DEFAULT_FILTERS.page)),
     ),
-    limit: 12,
+    limit: 9,
   }
 }
 
