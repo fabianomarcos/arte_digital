@@ -11,6 +11,7 @@ import type {
   NFTCategory,
   NFTNetwork,
 } from '../../types/marketplace'
+import { FeaturedNft } from './nft-featured-item'
 
 interface NftSidebarProps {
   filters: MarketplaceFilters
@@ -82,6 +83,8 @@ export function NftSidebar({
           Limpar todos os filtros
         </button>
       )}
+
+      <FeaturedNft />
     </div>
   )
 
