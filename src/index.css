@@ -126,7 +126,6 @@ h1,
 h2 {
   font-family: var(--heading);
   font-weight: 700;
-  color: var(--fg);
 }
 
 p {
@@ -171,7 +170,7 @@ code {
   --secondary: var(--bg-secondary);
   --secondary-foreground: var(--fg);
 
-  --accent: #493426;
+  --accent: #e89b55;
   --accent-foreground: var(--fg-accent);
 
   --destructive: #dc6666;
