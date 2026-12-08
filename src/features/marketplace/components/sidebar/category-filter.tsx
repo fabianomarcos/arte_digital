@@ -1,7 +1,7 @@
 import type { FilterOption, NFTCategory } from '../../types/marketplace'
 
 interface CategoryFilterProps {
-  options: FilterOption<NFTCategory>[]
+  options: FilterOption[]
   selected: NFTCategory[]
   onChange: (categories: NFTCategory[]) => void
 }

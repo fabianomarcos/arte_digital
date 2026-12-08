@@ -1,7 +1,7 @@
 import type { FilterOption, NFTNetwork } from '../../types/marketplace'
 
 interface NetworkFilterProps {
-  options: FilterOption<NFTNetwork>[]
+  options: FilterOption[]
   selected: NFTNetwork[]
   onChange: (networks: NFTNetwork[]) => void
 }

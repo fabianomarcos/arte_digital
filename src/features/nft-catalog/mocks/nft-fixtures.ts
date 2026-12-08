@@ -20,6 +20,7 @@ export const nftFixtures: NFT[] = [
     category: 'Art',
     isFavorite: false,
     createdAt: '2026-10-10T10:00:00Z',
+    network: 'Ethereum',
   },
   {
     id: 'nft-002',
@@ -40,6 +41,7 @@ export const nftFixtures: NFT[] = [
     category: 'Art',
     isFavorite: true,
     createdAt: '2026-10-12T12:00:00Z',
+    network: 'Ethereum',
   },
   {
     id: 'nft-003',
@@ -60,5 +62,6 @@ export const nftFixtures: NFT[] = [
     category: 'Collectibles',
     isFavorite: false,
     createdAt: '2026-10-15T14:00:00Z',
+    network: 'Polygon',
   },
 ]

@@ -1,31 +1,55 @@
 import { useNfts } from '../hooks/use-nfts'
+import type { MarketplaceFilters } from '@/features/marketplace/types/marketplace'
 
-export function NftCatalog() {
-  const { data, isPending, isError, error, refetch } = useNfts()
+interface NftCatalogProps {
+  filters: MarketplaceFilters
+}
+
+export function NftCatalog({ filters }: NftCatalogProps) {
+  const { data, isPending, isError, error, refetch } = useNfts(filters)
 
   if (isPending) {
-    return <p>Carregando NFTs...</p>
+    return (
+      <p role="status" className="text-sm text-fg-muted">
+        Carregando NFTs...
+      </p>
+    )
   }
 
   if (isError) {
     return (
-      <div>
-        <p>Erro ao carregar NFTs: {error.message}</p>
-        <button onClick={() => refetch()}>Tentar novamente</button>
+      <div role="alert" className="space-y-3">
+        <p className="text-sm text-fg-muted">
+          Erro ao carregar NFTs: {error.message}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => void refetch()}
+          className="text-sm text-primary underline
+            focus-visible:outline-none focus-visible:ring-2
+            focus-visible:ring-ring"
+        >
+          Tentar novamente
+        </button>
       </div>
     )
   }
 
   if (!data.items.length) {
-    return <p>Nenhum NFT encontrado.</p>
+    return <p className="text-sm text-fg-muted">Nenhum NFT encontrado.</p>
   }
 
   return (
-    <section>
+    <section aria-labelledby="nft-catalog-title">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-2xl font-semibold">Explorar NFTs</h2>
+        <h2 id="nft-catalog-title" className="text-2xl font-semibold text-fg">
+          Explorar NFTs
+        </h2>
 
-        <span className="text-sm text-fg-muted">{data.total} resultados</span>
+        <span className="text-sm text-fg-muted" aria-live="polite">
+          {data.total} resultados
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -37,16 +61,18 @@ export function NftCatalog() {
             <img
               src={nft.image}
               alt={nft.name}
+              loading="lazy"
               className="aspect-square w-full object-cover"
             />
 
             <div className="space-y-3 p-4">
               <div>
-                <h3 className="font-semibold">{nft.name}</h3>
+                <h3 className="font-semibold text-fg">{nft.name}</h3>
+
                 <p className="text-sm text-fg-muted">{nft.collection.name}</p>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-sm text-fg-muted">
                   {nft.creator.name}
                 </span>
