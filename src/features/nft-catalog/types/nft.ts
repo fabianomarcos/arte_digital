@@ -1,3 +1,9 @@
+import type {
+  NFTCategory,
+  NFTNetwork,
+  NFTSort,
+} from '@/features/marketplace/types/marketplace'
+
 export interface NFT {
   id: string
   name: string
@@ -18,29 +24,18 @@ export interface NFT {
     name: string
   }
 
-  category: string
+  category: NFTCategory
+  network: NFTNetwork
   isFavorite: boolean
 
   createdAt: string
 }
 
-export type NFTCategory =
-  | 'digital-art'
-  | 'photography'
-  | 'music'
-  | '3d-art'
-  | 'collectibles'
-  | 'generative'
-  | 'games'
-  | 'subscriptions'
-  | 'utility'
-
-export type NFTSort = 'recent' | 'newest' | 'trending'
-
 export interface NFTFilters {
   categories: NFTCategory[]
-  minPrice: number
-  maxPrice: number
+  networks: NFTNetwork[]
+  minPrice: number | null
+  maxPrice: number | null
   sort: NFTSort
   page: number
   limit: number

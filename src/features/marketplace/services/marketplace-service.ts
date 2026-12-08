@@ -1,11 +1,6 @@
-import axios from 'axios'
+import { api } from '@/app/lib/axios'
 
 import type { CategoryOption, NetworkOption } from '../types/marketplace'
-
-const api = axios.create({
-  baseURL: '/api',
-  timeout: 10_000,
-})
 
 export const marketplaceService = {
   async getCategories(signal?: AbortSignal): Promise<CategoryOption[]> {
@@ -17,7 +12,9 @@ export const marketplaceService = {
   },
 
   async getNetworks(signal?: AbortSignal): Promise<NetworkOption[]> {
-    const { data } = await api.get<NetworkOption[]>('/nft-networks', { signal })
+    const { data } = await api.get<NetworkOption[]>('/nft-networks', {
+      signal,
+    })
 
     return data
   },

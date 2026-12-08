@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 
 import { HeroBanner } from '../components/hero-banner'
 import { NftSidebar } from '../components/sidebar/nft-sidebar'
@@ -9,37 +9,44 @@ import type { MarketplaceFilters } from '../types/marketplace'
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
 
+const DEFAULT_FILTERS: MarketplaceFilters = {
+  categories: [],
+  networks: [],
+  minPrice: 0,
+  maxPrice: 12.3,
+  sort: 'recent',
+  page: 1,
+  limit: 12,
+}
+
 export function HomePage() {
-  const [filters, setFilters] = useState<MarketplaceFilters>({
-    categories: [],
-    minPrice: 0,
-    maxPrice: 12.3,
-    sort: 'recent',
-    page: 1,
-    limit: 12,
-    networks: [],
-  } as MarketplaceFilters)
+  const filters = useSearch({
+    from: '/_marketplace/',
+  })
+
+  const navigate = useNavigate({
+    from: '/marketplace',
+  })
 
   const categoriesQuery = useNftCategories()
   const networksQuery = useNftNetworks()
 
   function updateFilters(changes: Partial<MarketplaceFilters>) {
-    setFilters((current) => ({
-      ...current,
-      ...changes,
-      page: 1,
-    }))
+    void navigate({
+      search: (previous) => ({
+        ...previous,
+        ...changes,
+        page: 1,
+      }),
+    })
   }
 
   function clearFilters() {
-    setFilters({
-      categories: [],
-      minPrice: 0,
-      maxPrice: 12.3,
-      sort: 'recent',
-      page: 1,
-      limit: 12,
-      networks: [],
+    void navigate({
+      search: (previous) => ({
+        ...previous,
+        ...DEFAULT_FILTERS,
+      }),
     })
   }
 
@@ -78,10 +85,10 @@ export function HomePage() {
           ) : (
             <NftSidebar
               filters={filters}
-              categories={categoriesQuery.data}
-              networks={networksQuery.data}
-              availableMin={0}
-              availableMax={12.3}
+              categories={categoriesQuery.data ?? []}
+              networks={networksQuery.data ?? []}
+              availableMin={DEFAULT_FILTERS.minPrice as number}
+              availableMax={DEFAULT_FILTERS.maxPrice as number}
               onCategoriesChange={(categories) => updateFilters({ categories })}
               onNetworksChange={(networks) => updateFilters({ networks })}
               onPriceApply={(minPrice, maxPrice) =>
@@ -93,8 +100,22 @@ export function HomePage() {
         </div>
 
         <div className="min-w-0 space-y-6">
-          <NFTToolbar />
-          <NFTGrid />
+          <NFTToolbar
+            sort={filters.sort}
+            onSortChange={(sort) => updateFilters({ sort })}
+          />
+
+          <NFTGrid
+            filters={filters}
+            onPageChange={(page) => {
+              void navigate({
+                search: (previous) => ({
+                  ...previous,
+                  page,
+                }),
+              })
+            }}
+          />
         </div>
       </section>
     </>

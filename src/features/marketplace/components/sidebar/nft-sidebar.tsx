@@ -14,8 +14,8 @@ import type {
 
 interface NftSidebarProps {
   filters: MarketplaceFilters
-  categories: FilterOption<NFTCategory>[]
-  networks: FilterOption<NFTNetwork>[]
+  categories: FilterOption[]
+  networks: FilterOption[]
   availableMin: number
   availableMax: number
   onCategoriesChange: (categories: NFTCategory[]) => void

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { marketplaceService } from '../services/nft-service'
+import { marketplaceService } from '../services/marketplace-service'
 
 export function useNftCategories() {
   return useQuery({
