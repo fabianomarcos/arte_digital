@@ -8,6 +8,7 @@ import { NFTGrid } from '../components/ntf-grid'
 import type { MarketplaceFilters } from '../types/marketplace'
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
+import { PromoBanners } from '../components/promo-banners'
 
 const DEFAULT_FILTERS: MarketplaceFilters = {
   categories: [],
@@ -16,7 +17,7 @@ const DEFAULT_FILTERS: MarketplaceFilters = {
   maxPrice: 12.3,
   sort: 'recent',
   page: 1,
-  limit: 12,
+  limit: 9,
 }
 
 export function HomePage() {
@@ -25,7 +26,7 @@ export function HomePage() {
   })
 
   const navigate = useNavigate({
-    from: '/marketplace',
+    from: '/',
   })
 
   const categoriesQuery = useNftCategories()
@@ -118,6 +119,10 @@ export function HomePage() {
           />
         </div>
       </section>
+
+      <div className="py-16">
+        <PromoBanners />
+      </div>
     </>
   )
 }
