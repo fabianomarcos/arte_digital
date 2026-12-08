@@ -1,5 +1,3 @@
-import { NftCatalog } from '@/features/nft-catalog/components/nft-catalog'
-
 export function MarketplacePage() {
   return (
     <div className="space-y-8">
@@ -10,8 +8,6 @@ export function MarketplacePage() {
           Descubra e explore ativos digitais exclusivos.
         </p>
       </section>
-
-      <NftCatalog />
     </div>
   )
 }
