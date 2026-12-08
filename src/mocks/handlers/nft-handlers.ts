@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { nftFixtures } from '@/features/nft-catalog/mocks/nft-fixtures'
+import { featuredNftMock } from '../data/nfts'
 
 export const nftHandlers = [
   http.get('/api/nfts', ({ request }) => {
@@ -9,7 +10,7 @@ export const nftHandlers = [
     const category = url.searchParams.get('category')
 
     const page = Number(url.searchParams.get('page') || 1)
-    const limit = Number(url.searchParams.get('limit') || 10)
+    const limit = Number(url.searchParams.get('limit') || 9)
 
     let items = [...nftFixtures]
 
@@ -33,5 +34,9 @@ export const nftHandlers = [
       limit,
       totalPages,
     })
+  }),
+
+  http.get('/api/nfts/featured', () => {
+    return HttpResponse.json(featuredNftMock)
   }),
 ]
