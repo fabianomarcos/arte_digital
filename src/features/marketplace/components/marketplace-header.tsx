@@ -5,7 +5,6 @@ import { Search, ShoppingCart, Menu, X, UserRound } from 'lucide-react'
 
 import { NavLink } from '@/components/ui/nav-link'
 import { AppButton } from '@/components/ui/app-button'
-// import { NftSidebar } from './sidebar/nft-sidebar'
 
 export function MarketplaceHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
