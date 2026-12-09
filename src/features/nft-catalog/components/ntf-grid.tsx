@@ -1,6 +1,6 @@
 import { useNfts } from '@/features/nft-catalog/hooks/use-nfts'
 
-import type { MarketplaceFilters } from '../types/marketplace'
+import type { MarketplaceFilters } from '@/features/marketplace/types/marketplace'
 import { NftPagination } from './ntf-pagination'
 
 interface NFTGridProps {
