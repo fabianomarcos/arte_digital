@@ -11,15 +11,19 @@
   --bg: #140d0a;
   --bg-secondary: #38220f;
 
+  --surface-dark: #38220f;
+  --surface-card: #241612;
+
   --text-primary: #f7f3ec;
   --text-accent: #e89b55;
   --text-h: var(--fg-accent);
   --code-bg: var(--bg-secondary);
-  --color-link: #140d0a;
 
   --fg: #f5f1eb;
+  --fg-muted: #b8aa9c;
   --fg-accent: #f7f3ec;
   --fg-secondary: #cfb28c;
+  --link: #140d0a;
 
   --primary: #d28a4c;
   --primary-hover: #e09a5c;
@@ -70,17 +74,17 @@
   --color-fg: var(--fg);
   --color-fg-accent: var(--fg-accent);
   --color-fg-secondary: var(--fg-secondary);
-  --color-link: var(--color-link);
+  --color-fg-muted: var(--fg-muted);
 
-  /* shadcn */
+  --color-link: var(--link);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-card: var(--surface-card);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -97,8 +101,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --text-primary: var(--text-primary);
-  --text-accent: var(--text-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-accent: var(--text-accent);
 
   --font-sans: var(--sans);
   --font-heading: var(--heading);
@@ -172,6 +176,7 @@ code {
 
   --accent: #e89b55;
   --accent-foreground: var(--fg-accent);
+  --surface-dark: #38220f;
 
   --destructive: #dc6666;
 
