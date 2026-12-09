@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import monkey_1 from '@/assets/images/monkey_1.png'
 import monkey_2 from '@/assets/images/monkey_2.png'
+import { DEFAULT_FILTERS } from '../types/marketplace'
 
 interface PromoBannerItem {
   id: string
@@ -39,7 +40,7 @@ export function PromoBanners() {
   return (
     <section
       aria-label="Descubra mais no Kurio"
-      className="grid grid-cols-1 gap-5 md:grid-cols-2"
+      className="grid grid-cols-1 gap-5 md:grid-cols-2 py-16"
     >
       {promos.map((promo) => (
         <article
@@ -74,6 +75,7 @@ export function PromoBanners() {
             </p>
 
             <Link
+              search={DEFAULT_FILTERS}
               to={promo.href}
               className="
                 inline-flex items-center gap-1 rounded-sm

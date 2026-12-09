@@ -23,3 +23,13 @@ export interface MarketplaceFilters {
 
 export type CategoryOption = FilterOption
 export type NetworkOption = FilterOption
+
+export const DEFAULT_FILTERS: MarketplaceFilters = {
+  categories: [],
+  networks: [],
+  minPrice: 0,
+  maxPrice: 12.3,
+  sort: 'recent',
+  page: 1,
+  limit: 9,
+}

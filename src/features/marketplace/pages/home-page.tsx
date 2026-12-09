@@ -2,25 +2,15 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 
 import { HeroBanner } from '../components/hero-banner'
 import { NftSidebar } from '../components/sidebar/nft-sidebar'
-import { NFTToolbar } from '../components/ntf-toolbar'
 import { PromoBanners } from '../components/promo-banners'
 import { NFTCatalogHeader } from '../../nft-catalog/components/nft-catalog-header'
 import { NFTGrid } from '@/features/nft-catalog/components/ntf-grid'
 
-import type { MarketplaceFilters } from '../types/marketplace'
+import { DEFAULT_FILTERS, type MarketplaceFilters } from '../types/marketplace'
 
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
-
-const DEFAULT_FILTERS: MarketplaceFilters = {
-  categories: [],
-  networks: [],
-  minPrice: 0,
-  maxPrice: 12.3,
-  sort: 'recent',
-  page: 1,
-  limit: 9,
-}
+import { BlogSection } from '@/features/blog/components/blog-section'
 
 export function HomePage() {
   const filters = useSearch({
@@ -133,9 +123,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="py-16">
-        <PromoBanners />
-      </div>
+      <PromoBanners />
+
+      <BlogSection />
     </>
   )
 }
