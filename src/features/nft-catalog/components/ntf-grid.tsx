@@ -1,3 +1,5 @@
+import { Link, useSearch } from '@tanstack/react-router'
+
 import { useNfts } from '@/features/nft-catalog/hooks/use-nfts'
 
 import type { MarketplaceFilters } from '@/features/marketplace/types/marketplace'
@@ -11,6 +13,8 @@ interface NFTGridProps {
 export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
   const { data, isPending, isError, isPlaceholderData, refetch } =
     useNfts(filters)
+
+  const search = useSearch({ from: '/_marketplace' })
 
   if (isPending) {
     return (
@@ -55,22 +59,30 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
             key={nft.id}
             className="overflow-hidden rounded-lg border border-border/60 bg-card"
           >
-            <img
-              src={nft.image}
-              alt={nft.name}
-              loading="lazy"
-              className="aspect-square w-full object-cover"
-            />
+            <Link
+              to="/nft/$nftId"
+              search={search}
+              params={{ nftId: nft.id }}
+              className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={`Ver detalhes de ${nft.name}`}
+            >
+              <img
+                src={nft.image}
+                alt={nft.name}
+                loading="lazy"
+                className="aspect-square w-full object-cover"
+              />
 
-            <div className="space-y-2 p-4">
-              <h3 className="font-semibold text-fg">{nft.name}</h3>
+              <div className="space-y-2 p-4">
+                <h3 className="font-semibold text-fg">{nft.name}</h3>
 
-              <p className="text-sm text-fg-muted">{nft.collection.name}</p>
+                <p className="text-sm text-fg-muted">{nft.collection.name}</p>
 
-              <p className="text-sm font-semibold text-primary">
-                {nft.price} {nft.currency}
-              </p>
-            </div>
+                <p className="text-sm font-semibold text-primary">
+                  {nft.price} {nft.currency}
+                </p>
+              </div>
+            </Link>
           </article>
         ))}
       </div>
