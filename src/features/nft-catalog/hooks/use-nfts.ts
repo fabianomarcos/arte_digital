@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { nftService } from '../services/nft-service'
-import type { NFTFilters } from '../types/nft'
+import type { MarketplaceFilters } from '@/features/marketplace/types/marketplace'
 
 export const nftKeys = {
   all: ['nfts'] as const,
 
   lists: () => [...nftKeys.all, 'list'] as const,
 
-  list: (filters: NFTFilters) => [...nftKeys.lists(), filters] as const,
+  list: (filters: MarketplaceFilters) => [...nftKeys.lists(), filters] as const,
 }
 
-export function useNfts(filters: NFTFilters) {
+export function useNfts(filters: MarketplaceFilters) {
   return useQuery({
     queryKey: nftKeys.list(filters),
 

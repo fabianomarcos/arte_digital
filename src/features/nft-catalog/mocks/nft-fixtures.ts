@@ -9,7 +9,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-001',
     name: 'Golden Abstract',
-    description: 'Arte digital abstrata com detalhes dourados.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_1,
     price: 1.25,
     currency: 'ETH',
@@ -27,11 +28,25 @@ export const nftFixtures: NFT[] = [
     createdAt: '2026-10-10T10:00:00Z',
     network: 'Ethereum',
     badge: 'Oferta especial',
+    edition: {
+      total: 150,
+      available: 18,
+    },
+    images: [monkey_1, monkey_2, monkey_3, monkey_4],
+    attributes: [
+      { traitType: 'Olhos', value: 'Esmeralda' },
+      { traitType: 'Raridade', value: 'Raro' },
+      { traitType: 'Coleção', value: 'Cosmic Apes' },
+    ],
+    contractAddress: '0x7A42...19E8',
+    tokenId: '001',
+    royaltyPercentage: 5,
   },
   {
     id: 'nft-002',
     name: 'Digital Dreams',
-    description: 'Uma composição digital futurista.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_2,
     price: 0.85,
     currency: 'ETH',
@@ -53,7 +68,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-003',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
     price: 2.4,
     currency: 'MATIC',
@@ -75,7 +91,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-004',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
     price: 4.4,
     currency: 'MATIC',
@@ -97,7 +114,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-005',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
     price: 6.4,
     currency: 'MATIC',
@@ -119,7 +137,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-006',
     name: 'Golden Abstract',
-    description: 'Arte digital abstrata com detalhes dourados.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_1,
     price: 1.25,
     currency: 'ETH',
@@ -141,7 +160,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-007',
     name: 'Digital Dreams',
-    description: 'Uma composição digital futurista.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_2,
     price: 0.85,
     currency: 'ETH',
@@ -163,7 +183,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-008',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
     price: 2.4,
     currency: 'MATIC',
@@ -185,7 +206,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-009',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
     price: 4.4,
     currency: 'MATIC',
@@ -207,7 +229,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-010',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
     price: 6.4,
     currency: 'MATIC',
@@ -229,7 +252,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-011',
     name: 'Golden Abstract',
-    description: 'Arte digital abstrata com detalhes dourados.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_1,
     price: 1.25,
     currency: 'ETH',
@@ -251,7 +275,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-012',
     name: 'Digital Dreams',
-    description: 'Uma composição digital futurista.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_2,
     price: 0.85,
     currency: 'ETH',
@@ -273,7 +298,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-013',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
     price: 2.4,
     currency: 'MATIC',
@@ -295,7 +321,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-014',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
     price: 4.4,
     currency: 'MATIC',
@@ -317,7 +344,8 @@ export const nftFixtures: NFT[] = [
   {
     id: 'nft-015',
     name: 'Cyber Monkey',
-    description: 'Personagem digital da coleção Cyber.',
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
     price: 6.4,
     currency: 'MATIC',
