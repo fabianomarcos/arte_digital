@@ -6,7 +6,7 @@ import { Search, ShoppingCart, Menu, X, UserRound } from 'lucide-react'
 import { NavLink } from '@/components/ui/nav-link'
 import { AppButton } from '@/components/ui/app-button'
 
-export function MarketplaceHeader() {
+export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const navigate = useNavigate()
