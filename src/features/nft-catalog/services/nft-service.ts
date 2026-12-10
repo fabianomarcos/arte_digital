@@ -15,6 +15,14 @@ export const nftService = {
     return data
   },
 
+  async getById(id: string, signal?: AbortSignal): Promise<NFT> {
+    const { data } = await api.get<NFT>(`/nfts/${id}`, {
+      signal,
+    })
+
+    return data
+  },
+
   async getFeatured(signal?: AbortSignal): Promise<NFT> {
     const { data } = await api.get<NFT>('/nfts/featured', {
       signal,
