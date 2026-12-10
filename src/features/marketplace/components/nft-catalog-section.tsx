@@ -9,12 +9,16 @@ import { DEFAULT_FILTERS, type MarketplaceFilters } from '../types/marketplace'
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
 
-export function NftCatalogSection() {
+export function NftCatalogSection({
+  from,
+}: {
+  from: '/_marketplace' | '/_marketplace/marketplace'
+}) {
   const categoriesQuery = useNftCategories()
   const networksQuery = useNftNetworks()
 
   const filters = useSearch({
-    from: '/_marketplace/',
+    from,
   })
 
   const navigate = useNavigate({
