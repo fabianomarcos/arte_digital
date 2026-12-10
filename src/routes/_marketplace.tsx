@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { MarketplaceLayout } from '@/components/layouts/marketplace-layout'
+
+import { validateMarketplaceSearch } from '@/features/marketplace/schemas/marketplace-search.schema'
+import { MarketplaceLayout } from '@/components/layouts/layout'
 
 export const Route = createFileRoute('/_marketplace')({
+  validateSearch: validateMarketplaceSearch,
   component: MarketplaceLayout,
 })
