@@ -19,6 +19,7 @@ export interface MarketplaceFilters {
   sort: NFTSort
   page: number
   limit: number
+  collectionId?: string
 }
 
 export type CategoryOption = FilterOption

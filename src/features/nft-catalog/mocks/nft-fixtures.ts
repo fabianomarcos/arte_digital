@@ -404,4 +404,109 @@ export const nftFixtures: NFT[] = [
     network: 'Polygon',
     badge: null,
   },
+
+  ...Array.from({ length: 85 }, (_, index): NFT => {
+    const tokenNumber = index + 16
+    const id = `nft-${String(tokenNumber).padStart(3, '0')}`
+
+    const imagePool = [monkey_1, monkey_2, monkey_3, monkey_4, monkey_5]
+    const imageIndex = index % imagePool.length
+    const image = imagePool[imageIndex]
+
+    const collections = [
+      {
+        id: 'collection-001',
+        name: 'Abstract World',
+        itemName: 'Golden Abstract',
+        creator: {
+          id: 'creator-001',
+          name: 'Lucas Art',
+          avatar: 'https://i.pravatar.cc/150?img=12',
+        },
+        category: 'Art' as const,
+        network: 'Ethereum' as const,
+        currency: 'ETH' as const,
+        basePrice: 0.75,
+      },
+      {
+        id: 'collection-002',
+        name: 'Digital Dreams',
+        itemName: 'Digital Dreams',
+        creator: {
+          id: 'creator-002',
+          name: 'Marina Studio',
+          avatar: 'https://i.pravatar.cc/150?img=47',
+        },
+        category: 'Art' as const,
+        network: 'Ethereum' as const,
+        currency: 'ETH' as const,
+        basePrice: 0.45,
+      },
+      {
+        id: 'collection-003',
+        name: 'Cyber Collection',
+        itemName: 'Cyber Monkey',
+        creator: {
+          id: 'creator-003',
+          name: 'NFT Factory',
+          avatar: 'https://i.pravatar.cc/150?img=33',
+        },
+        category: 'Collectibles' as const,
+        network: 'Polygon' as const,
+        currency: 'MATIC' as const,
+        basePrice: 1.2,
+      },
+    ]
+
+    const collectionIndex = index < 27 ? 0 : index < 54 ? 1 : 2
+    const selectedCollection = collections[collectionIndex]
+
+    const description =
+      `Uma obra digital exclusiva da coleção ${selectedCollection.name}, ` +
+      'criada para colecionadores do universo Kurio Editions.'
+
+    return {
+      id,
+      ...generateRandomReview(),
+
+      name: `${selectedCollection.itemName} #${String(tokenNumber).padStart(3, '0')}`,
+      description,
+
+      image,
+
+      images: [
+        image,
+        imagePool[(imageIndex + 1) % imagePool.length],
+        imagePool[(imageIndex + 2) % imagePool.length],
+        imagePool[(imageIndex + 3) % imagePool.length],
+      ],
+
+      price: Number(
+        (selectedCollection.basePrice + (index % 20) * 0.17).toFixed(2),
+      ),
+
+      currency: selectedCollection.currency,
+
+      creator: selectedCollection.creator,
+
+      collection: {
+        id: selectedCollection.id,
+        name: selectedCollection.name,
+      },
+
+      category: selectedCollection.category,
+      network: selectedCollection.network,
+
+      isFavorite: index % 5 === 0,
+
+      createdAt: new Date(
+        Date.UTC(2026, 9, 16 + index, 10, 0, 0),
+      ).toISOString(),
+
+      badge: index % 4 === 0 ? 'Oferta especial' : null,
+
+      tokenId: String(tokenNumber).padStart(3, '0'),
+      royaltyPercentage: 5,
+    }
+  }),
 ]
