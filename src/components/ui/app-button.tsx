@@ -35,9 +35,11 @@ export function AppButton({
       disabled={disabled || loading}
       onClick={onClick}
       className={cn(
-        'gap-2 cursor-pointer bg-primary px-3 py-2 text-xs font-semibold text-color-link transition-colors hover:bg-opacity-80 sm:px-4 sm:text-sm',
-        'hover:bg-primary-hover',
+        'gap-2 cursor-pointer p-4 text-bg text-sm font-medium rounded-md bg-primary uppercase transition-colors',
+        'hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
+        variant === 'outline' &&
+          '!bg-bg !text-primary border !border-primary normal-case hover:opacity-80',
       )}
     >
       {loading ? (
