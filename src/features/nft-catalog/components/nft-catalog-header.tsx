@@ -1,10 +1,11 @@
 import { ChevronDown } from 'lucide-react'
 import type { NFTSort } from '../../marketplace/types/marketplace'
+import type { NFTCatalogTab } from '../types/nft'
 
 interface NFTCatalogHeaderProps {
-  activeTab: 'all' | 'newest' | 'trending'
+  activeTab: NFTCatalogTab
   sort: NFTSort
-  onTabChange: (tab: 'all' | 'newest' | 'trending') => void
+  onTabChange: (tab: NFTCatalogTab) => void
   onSortChange: (sort: NFTSort) => void
 }
 
@@ -36,7 +37,7 @@ export function NFTCatalogHeader({
             const active = activeTab === tab.id
 
             return (
-              <li key={tab.id}>
+              <li key={tab.id} className="cursor-pointer">
                 <button
                   type="button"
                   aria-current={active ? 'page' : undefined}

@@ -4,26 +4,32 @@ import { NftSidebar } from './sidebar/nft-sidebar'
 import { NFTCatalogHeader } from '@/features/nft-catalog/components/nft-catalog-header'
 import { NFTGrid } from '@/features/nft-catalog/components/ntf-grid'
 
-import { DEFAULT_FILTERS, type MarketplaceFilters } from '../types/marketplace'
+import { type MarketplaceFilters } from '../types/marketplace'
 
 import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
+import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
+import { DEFAULT_FILTERS } from '../schemas/marketplace-search.schema'
 
 export function NftCatalogSection({
   from,
 }: {
   from: '/_marketplace' | '/_marketplace/marketplace'
 }) {
-  const categoriesQuery = useNftCategories()
-  const networksQuery = useNftNetworks()
+  const filters = useSearch({ from })
+  const navigate = useNavigate({ from: '/' })
 
-  const filters = useSearch({
-    from,
-  })
+  const activeTab: NFTCatalogTab = filters.tab ?? 'trending'
 
-  const navigate = useNavigate({
-    from: '/',
-  })
+  function handleTabChange(tab: NFTCatalogTab) {
+    void navigate({
+      search: (previous) => ({
+        ...previous,
+        tab,
+        page: 1,
+      }),
+    })
+  }
 
   function changePage(page: number) {
     void navigate({
@@ -53,8 +59,10 @@ export function NftCatalogSection({
     })
   }
 
-  const isLoading = categoriesQuery.isPending || networksQuery.isPending
+  const categoriesQuery = useNftCategories()
+  const networksQuery = useNftNetworks()
 
+  const isLoading = categoriesQuery.isPending || networksQuery.isPending
   const hasError = categoriesQuery.isError || networksQuery.isError
 
   function retryFilters() {
@@ -81,9 +89,7 @@ export function NftCatalogSection({
             <button
               type="button"
               onClick={retryFilters}
-              className="text-sm text-primary underline
-                focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-ring"
+              className="text-sm text-primary underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Tentar novamente
             </button>
@@ -107,13 +113,9 @@ export function NftCatalogSection({
 
       <div className="min-w-0 space-y-6">
         <NFTCatalogHeader
-          activeTab={filters.sort === 'trending' ? 'trending' : 'all'}
+          activeTab={activeTab}
           sort={filters.sort}
-          onTabChange={(tab) => {
-            updateFilters({
-              sort: tab === 'trending' ? 'trending' : 'recent',
-            })
-          }}
+          onTabChange={handleTabChange}
           onSortChange={(sort) => updateFilters({ sort })}
         />
 

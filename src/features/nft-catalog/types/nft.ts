@@ -4,6 +4,8 @@ import type {
   NFTSort,
 } from '@/features/marketplace/types/marketplace'
 
+export type NFTCatalogTab = 'all' | 'newest' | 'trending'
+
 export interface NFTAttribute {
   traitType: string
   value: string

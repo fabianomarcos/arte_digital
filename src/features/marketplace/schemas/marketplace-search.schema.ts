@@ -1,6 +1,6 @@
 import type { MarketplaceFilters } from '../types/marketplace'
 
-const DEFAULT_FILTERS: MarketplaceFilters = {
+export const DEFAULT_FILTERS: MarketplaceFilters = {
   categories: [],
   networks: [],
   minPrice: 0,
@@ -8,6 +8,7 @@ const DEFAULT_FILTERS: MarketplaceFilters = {
   sort: 'recent',
   page: 1,
   limit: 9,
+  tab: 'trending',
 }
 
 export function validateMarketplaceSearch(
@@ -25,7 +26,16 @@ export function validateMarketplaceSearch(
       Math.floor(parseNumber(search.page, DEFAULT_FILTERS.page)),
     ),
     limit: 9,
+    tab: parseTab(search.tab),
   }
+}
+
+function parseTab(value: unknown): MarketplaceFilters['tab'] {
+  const validTabs: MarketplaceFilters['tab'][] = ['all', 'newest', 'trending']
+
+  return validTabs.includes(value as MarketplaceFilters['tab'])
+    ? (value as MarketplaceFilters['tab'])
+    : DEFAULT_FILTERS.tab
 }
 
 function parseList(value: unknown): string[] {

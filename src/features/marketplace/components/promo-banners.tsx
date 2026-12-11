@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import monkey_1 from '@/assets/images/monkey_1.png'
 import monkey_2 from '@/assets/images/monkey_2.png'
-import { DEFAULT_FILTERS } from '../types/marketplace'
+import { DEFAULT_FILTERS } from '../schemas/marketplace-search.schema'
 
 interface PromoBannerItem {
   id: string

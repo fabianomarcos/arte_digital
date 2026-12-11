@@ -1,15 +1,109 @@
+import { nftFixtures } from '@/features/nft-catalog/mocks/nft-fixtures'
 import { http, HttpResponse } from 'msw'
-
-import { nftsMock, featuredNftMock } from '../data/nfts'
+import { featuredNftMock, nftsMock } from '../data/nfts'
+import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
 
 export const nftHandlers = [
-  http.get('/api/nfts', () => {
+  http.get('/api/nfts', ({ request }) => {
+    const url = new URL(request.url)
+    const params = url.searchParams
+
+    function parseTab(value: string | null): NFTCatalogTab {
+      const validTabs: NFTCatalogTab[] = ['all', 'newest', 'trending']
+
+      return validTabs.includes(value as NFTCatalogTab)
+        ? (value as NFTCatalogTab)
+        : 'trending'
+    }
+
+    const categories = [
+      ...params.getAll('categories'),
+      ...params.getAll('categories[]'),
+    ]
+
+    const networks = [
+      ...params.getAll('networks'),
+      ...params.getAll('networks[]'),
+    ]
+
+    const minPrice = Number(params.get('minPrice') ?? 0)
+    const maxPriceParam = params.get('maxPrice')
+    const maxPrice = maxPriceParam !== null ? Number(maxPriceParam) : Infinity
+
+    const tab = parseTab(params.get('tab'))
+    const sort = params.get('sort') ?? 'recent'
+    const page = Math.max(1, Number(params.get('page') ?? 1))
+    const limit = Math.max(1, Number(params.get('limit') ?? 9))
+
+    let filteredNfts = [...nftFixtures]
+
+    if (categories.length > 0) {
+      filteredNfts = filteredNfts.filter((nft) =>
+        categories.includes(nft.category),
+      )
+    }
+
+    if (networks.length > 0) {
+      filteredNfts = filteredNfts.filter((nft) =>
+        networks.includes(nft.network),
+      )
+    }
+
+    filteredNfts = filteredNfts.filter(
+      (nft) => nft.price >= minPrice && nft.price <= maxPrice,
+    )
+
+    if (tab === 'newest') {
+      filteredNfts.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      )
+    } else if (tab === 'trending') {
+      filteredNfts.sort((a, b) => (b.reviewsCount ?? 0) - (a.reviewsCount ?? 0))
+    } else {
+      switch (sort) {
+        case 'recent':
+          filteredNfts.sort(
+            (a, b) =>
+              new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+          )
+          break
+
+        case 'oldest':
+          filteredNfts.sort(
+            (a, b) =>
+              new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+          )
+          break
+
+        case 'price-asc':
+          filteredNfts.sort((a, b) => a.price - b.price)
+          break
+
+        case 'price-desc':
+          filteredNfts.sort((a, b) => b.price - a.price)
+          break
+
+        case 'trending':
+          filteredNfts.sort(
+            (a, b) => (b.reviewsCount ?? 0) - (a.reviewsCount ?? 0),
+          )
+          break
+      }
+    }
+
+    const total = filteredNfts.length
+    const totalPages = Math.ceil(total / limit)
+
+    const startIndex = (page - 1) * limit
+    const items = filteredNfts.slice(startIndex, startIndex + limit)
+
     return HttpResponse.json({
-      items: nftsMock,
-      total: nftsMock.length,
-      page: 1,
-      limit: 9,
-      totalPages: 1,
+      items,
+      total,
+      page,
+      limit,
+      totalPages,
     })
   }),
 
