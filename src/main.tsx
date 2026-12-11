@@ -8,13 +8,16 @@ import { AppProviders } from '@/app/providers/app-provider'
 import './index.css'
 
 async function enableMocking() {
-  if (import.meta.env.DEV) {
-    const { worker } = await import('@/mocks/browser')
+  const shouldEnableMocks =
+    import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCKS === 'enable'
 
-    await worker.start({
-      onUnhandledFrame: 'bypass',
-    })
-  }
+  if (!shouldEnableMocks) return
+
+  const { worker } = await import('@/mocks/browser')
+
+  await worker.start({
+    onUnhandledFrame: 'bypass',
+  })
 }
 
 enableMocking().then(() => {
