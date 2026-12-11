@@ -16,7 +16,8 @@ import { Route as MarketplaceIndexRouteImport } from './routes/_marketplace.inde
 import { Route as MarketplaceCreatorsRouteImport } from './routes/_marketplace.creators'
 import { Route as MarketplaceLearnRouteImport } from './routes/_marketplace.learn'
 import { Route as MarketplaceMarketplaceRouteImport } from './routes/_marketplace.marketplace'
-import { Route as MarketplaceNftNftIdRouteImport } from './routes/_marketplace.nft.$nftId'
+import { Route as MarketplaceMarketplaceIndexRouteImport } from './routes/_marketplace.marketplace.index'
+import { Route as MarketplaceMarketplaceNftNftIdRouteImport } from './routes/_marketplace.marketplace.nft.$nftId'
 
 const MarketplaceRoute = MarketplaceRouteImport.update({
   id: '/_marketplace',
@@ -52,11 +53,18 @@ const MarketplaceMarketplaceRoute = MarketplaceMarketplaceRouteImport.update({
   path: '/marketplace',
   getParentRoute: () => MarketplaceRoute,
 } as any)
-const MarketplaceNftNftIdRoute = MarketplaceNftNftIdRouteImport.update({
-  id: '/nft/$nftId',
-  path: '/nft/$nftId',
-  getParentRoute: () => MarketplaceRoute,
-} as any)
+const MarketplaceMarketplaceIndexRoute =
+  MarketplaceMarketplaceIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => MarketplaceMarketplaceRoute,
+  } as any)
+const MarketplaceMarketplaceNftNftIdRoute =
+  MarketplaceMarketplaceNftNftIdRouteImport.update({
+    id: '/nft/$nftId',
+    path: '/nft/$nftId',
+    getParentRoute: () => MarketplaceMarketplaceRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof MarketplaceIndexRoute
@@ -64,17 +72,18 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/creators': typeof MarketplaceCreatorsRoute
   '/learn': typeof MarketplaceLearnRoute
-  '/marketplace': typeof MarketplaceMarketplaceRoute
-  '/nft/$nftId': typeof MarketplaceNftNftIdRoute
+  '/marketplace': typeof MarketplaceMarketplaceRouteWithChildren
+  '/marketplace/': typeof MarketplaceMarketplaceIndexRoute
+  '/marketplace/nft/$nftId': typeof MarketplaceMarketplaceNftNftIdRoute
 }
 export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/login': typeof LoginRoute
   '/creators': typeof MarketplaceCreatorsRoute
   '/learn': typeof MarketplaceLearnRoute
-  '/marketplace': typeof MarketplaceMarketplaceRoute
   '/': typeof MarketplaceIndexRoute
-  '/nft/$nftId': typeof MarketplaceNftNftIdRoute
+  '/marketplace': typeof MarketplaceMarketplaceIndexRoute
+  '/marketplace/nft/$nftId': typeof MarketplaceMarketplaceNftNftIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -83,9 +92,10 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_marketplace/creators': typeof MarketplaceCreatorsRoute
   '/_marketplace/learn': typeof MarketplaceLearnRoute
-  '/_marketplace/marketplace': typeof MarketplaceMarketplaceRoute
+  '/_marketplace/marketplace': typeof MarketplaceMarketplaceRouteWithChildren
   '/_marketplace/': typeof MarketplaceIndexRoute
-  '/_marketplace/nft/$nftId': typeof MarketplaceNftNftIdRoute
+  '/_marketplace/marketplace/': typeof MarketplaceMarketplaceIndexRoute
+  '/_marketplace/marketplace/nft/$nftId': typeof MarketplaceMarketplaceNftNftIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,16 +106,17 @@ export interface FileRouteTypes {
     | '/creators'
     | '/learn'
     | '/marketplace'
-    | '/nft/$nftId'
+    | '/marketplace/'
+    | '/marketplace/nft/$nftId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/cart'
     | '/login'
     | '/creators'
     | '/learn'
-    | '/marketplace'
     | '/'
-    | '/nft/$nftId'
+    | '/marketplace'
+    | '/marketplace/nft/$nftId'
   id:
     | '__root__'
     | '/_marketplace'
@@ -115,7 +126,8 @@ export interface FileRouteTypes {
     | '/_marketplace/learn'
     | '/_marketplace/marketplace'
     | '/_marketplace/'
-    | '/_marketplace/nft/$nftId'
+    | '/_marketplace/marketplace/'
+    | '/_marketplace/marketplace/nft/$nftId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -175,30 +187,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketplaceMarketplaceRouteImport
       parentRoute: typeof MarketplaceRoute
     }
-    '/_marketplace/nft/$nftId': {
-      id: '/_marketplace/nft/$nftId'
+    '/_marketplace/marketplace/': {
+      id: '/_marketplace/marketplace/'
+      path: '/'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof MarketplaceMarketplaceIndexRouteImport
+      parentRoute: typeof MarketplaceMarketplaceRoute
+    }
+    '/_marketplace/marketplace/nft/$nftId': {
+      id: '/_marketplace/marketplace/nft/$nftId'
       path: '/nft/$nftId'
-      fullPath: '/nft/$nftId'
-      preLoaderRoute: typeof MarketplaceNftNftIdRouteImport
-      parentRoute: typeof MarketplaceRoute
+      fullPath: '/marketplace/nft/$nftId'
+      preLoaderRoute: typeof MarketplaceMarketplaceNftNftIdRouteImport
+      parentRoute: typeof MarketplaceMarketplaceRoute
     }
   }
 }
 
+interface MarketplaceMarketplaceRouteChildren {
+  MarketplaceMarketplaceIndexRoute: typeof MarketplaceMarketplaceIndexRoute
+  MarketplaceMarketplaceNftNftIdRoute: typeof MarketplaceMarketplaceNftNftIdRoute
+}
+
+const MarketplaceMarketplaceRouteChildren: MarketplaceMarketplaceRouteChildren =
+  {
+    MarketplaceMarketplaceIndexRoute: MarketplaceMarketplaceIndexRoute,
+    MarketplaceMarketplaceNftNftIdRoute: MarketplaceMarketplaceNftNftIdRoute,
+  }
+
+const MarketplaceMarketplaceRouteWithChildren =
+  MarketplaceMarketplaceRoute._addFileChildren(
+    MarketplaceMarketplaceRouteChildren,
+  )
+
 interface MarketplaceRouteChildren {
   MarketplaceCreatorsRoute: typeof MarketplaceCreatorsRoute
   MarketplaceLearnRoute: typeof MarketplaceLearnRoute
-  MarketplaceMarketplaceRoute: typeof MarketplaceMarketplaceRoute
+  MarketplaceMarketplaceRoute: typeof MarketplaceMarketplaceRouteWithChildren
   MarketplaceIndexRoute: typeof MarketplaceIndexRoute
-  MarketplaceNftNftIdRoute: typeof MarketplaceNftNftIdRoute
 }
 
 const MarketplaceRouteChildren: MarketplaceRouteChildren = {
   MarketplaceCreatorsRoute: MarketplaceCreatorsRoute,
   MarketplaceLearnRoute: MarketplaceLearnRoute,
-  MarketplaceMarketplaceRoute: MarketplaceMarketplaceRoute,
+  MarketplaceMarketplaceRoute: MarketplaceMarketplaceRouteWithChildren,
   MarketplaceIndexRoute: MarketplaceIndexRoute,
-  MarketplaceNftNftIdRoute: MarketplaceNftNftIdRoute,
 }
 
 const MarketplaceRouteWithChildren = MarketplaceRoute._addFileChildren(

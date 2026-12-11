@@ -1,6 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { MarketplacePage } from '@/features/pages/marketplace-page'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_marketplace/marketplace')({
-  component: MarketplacePage,
+  component: () => <Outlet />,
 })
