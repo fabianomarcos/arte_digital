@@ -1,10 +1,11 @@
 import { nftFixtures } from '@/features/nft-catalog/mocks/nft-fixtures'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse, delay } from 'msw'
 import { featuredNftMock, nftsMock } from '../data/nfts'
 import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
 
 export const nftHandlers = [
-  http.get('/api/nfts', ({ request }) => {
+  http.get('/api/nfts', async ({ request }) => {
+    await delay(2000)
     const url = new URL(request.url)
     const params = url.searchParams
 
@@ -107,11 +108,15 @@ export const nftHandlers = [
     })
   }),
 
-  http.get('/api/nfts/featured', () => {
+  http.get('/api/nfts/featured', async () => {
+    await delay(2000)
+
     return HttpResponse.json(featuredNftMock)
   }),
 
-  http.get('/api/nfts/:id', ({ params }) => {
+  http.get('/api/nfts/:id', async ({ params }) => {
+    await delay(2000)
+
     const nft = nftsMock.find((item) => item.id === params.id)
 
     if (!nft) {

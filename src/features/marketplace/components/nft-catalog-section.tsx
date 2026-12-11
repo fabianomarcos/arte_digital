@@ -10,6 +10,7 @@ import { useNftCategories } from '../hooks/use-marketplace-filters'
 import { useNftNetworks } from '../hooks/use-nft-networks'
 import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
 import { DEFAULT_FILTERS } from '../schemas/marketplace-search.schema'
+import { NftSidebarSkeleton } from './sidebar/nft-sidebar-skeleton'
 
 export function NftCatalogSection({
   from,
@@ -21,32 +22,40 @@ export function NftCatalogSection({
 
   const activeTab: NFTCatalogTab = filters.tab ?? 'trending'
 
+  const publicPath = from === '/_marketplace' ? '/' : '/marketplace'
+
   function handleTabChange(tab: NFTCatalogTab) {
     void navigate({
+      to: publicPath,
       search: (previous) => ({
         ...previous,
         tab,
         page: 1,
       }),
+      resetScroll: false,
     })
   }
 
   function changePage(page: number) {
     void navigate({
+      to: publicPath,
       search: (previous) => ({
         ...previous,
         page,
       }),
+      resetScroll: false,
     })
   }
 
   function updateFilters(changes: Partial<MarketplaceFilters>) {
     void navigate({
+      to: publicPath,
       search: (previous) => ({
         ...previous,
         ...changes,
         page: 1,
       }),
+      resetScroll: false,
     })
   }
 
@@ -77,9 +86,7 @@ export function NftCatalogSection({
     >
       <div className="min-w-0">
         {isLoading ? (
-          <p role="status" className="text-sm text-fg-muted">
-            Carregando filtros...
-          </p>
+          <NftSidebarSkeleton />
         ) : hasError ? (
           <div role="alert" className="space-y-2">
             <p className="text-sm text-fg-muted">
@@ -116,7 +123,7 @@ export function NftCatalogSection({
           activeTab={activeTab}
           sort={filters.sort}
           onTabChange={handleTabChange}
-          onSortChange={(sort) => updateFilters({ sort })}
+          onSortChange={(sort) => updateFilters({ tab: 'all', sort })}
         />
 
         <NFTGrid filters={filters} onPageChange={changePage} />

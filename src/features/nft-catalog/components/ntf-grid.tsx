@@ -4,6 +4,7 @@ import { useNfts } from '@/features/nft-catalog/hooks/use-nfts'
 
 import type { MarketplaceFilters } from '@/features/marketplace/types/marketplace'
 import { NftPagination } from './ntf-pagination'
+import { NftGridSkeleton } from './nft-grid-skeleton'
 
 interface NFTGridProps {
   filters: MarketplaceFilters
@@ -17,11 +18,7 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
   const search = useSearch({ from: '/_marketplace' })
 
   if (isPending) {
-    return (
-      <div role="status" className="py-12 text-center text-fg-muted">
-        Carregando NFTs...
-      </div>
-    )
+    return <NftGridSkeleton />
   }
 
   if (isError) {

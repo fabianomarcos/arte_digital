@@ -218,3 +218,15 @@ code {
     color: var(--fg);
   }
 }
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[shimmer_1\.8s_infinite\]::before {
+    animation: none;
+  }
+}
