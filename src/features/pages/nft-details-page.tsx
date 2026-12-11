@@ -55,8 +55,9 @@ export function NftDetailsPage() {
   }
 
   return (
-    <main className="space-y-8 py-8">
+    <main className="space-y-8 py-1">
       <Breadcrumbs currentPage={nft.name} />
+
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <NftGallery nft={nft} />
 
