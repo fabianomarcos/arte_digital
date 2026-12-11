@@ -5,9 +5,17 @@ import monkey_3 from '@/assets/images/monkey_3.png'
 import monkey_4 from '@/assets/images/monkey_4.png'
 import monkey_5 from '@/assets/images/monkey_5.png'
 
+function generateRandomReview() {
+  return {
+    rating: Number((Math.random() * 2 + 3).toFixed(1)),
+    reviewsCount: Math.floor(Math.random() * 490) + 10,
+  }
+}
+
 export const nftFixtures: NFT[] = [
   {
     id: 'nft-001',
+    ...generateRandomReview(),
     name: 'Golden Abstract',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -44,6 +52,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-002',
+    ...generateRandomReview(),
     name: 'Digital Dreams',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -67,6 +76,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-003',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -90,6 +100,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-004',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -113,6 +124,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-005',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -136,6 +148,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-006',
+    ...generateRandomReview(),
     name: 'Golden Abstract',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -159,6 +172,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-007',
+    ...generateRandomReview(),
     name: 'Digital Dreams',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -182,6 +196,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-008',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -205,6 +220,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-009',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -228,6 +244,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-010',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -251,6 +268,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-011',
+    ...generateRandomReview(),
     name: 'Golden Abstract',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -274,6 +292,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-012',
+    ...generateRandomReview(),
     name: 'Digital Dreams',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -297,6 +316,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-013',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -320,6 +340,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-014',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -343,6 +364,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-015',
+    ...generateRandomReview(),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
