@@ -14,6 +14,7 @@ export function useNftsByCollection(collectionId?: string) {
     page: 1,
     limit: 15,
     collectionId,
+    tab: 'all',
   }
 
   return useQuery({
