@@ -33,7 +33,7 @@ export function Breadcrumbs({
             <span aria-current="page">{currentPage}</span>
           ) : (
             <Link
-              to="/"
+              to="/marketplace"
               search={search}
               className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
