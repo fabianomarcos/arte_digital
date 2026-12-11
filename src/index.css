@@ -15,6 +15,7 @@
   --surface-card: #241612;
 
   --text-primary: #f7f3ec;
+  --text-secondary: #b39463;
   --text-accent: #e89b55;
   --text-h: var(--fg-accent);
   --code-bg: var(--bg-secondary);
@@ -102,6 +103,7 @@
   --color-ring: var(--ring);
 
   --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
   --color-text-accent: var(--text-accent);
 
   --font-sans: var(--sans);
