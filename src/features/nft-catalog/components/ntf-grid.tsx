@@ -12,12 +12,12 @@ interface NFTGridProps {
 }
 
 export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
-  const { data, isPending, isError, isPlaceholderData, refetch } =
+  const { data, isPending, isFetching, isError, isPlaceholderData, refetch } =
     useNfts(filters)
 
   const search = useSearch({ from: '/_marketplace' })
 
-  if (isPending) {
+  if (isPending || isFetching) {
     return <NftGridSkeleton />
   }
 
