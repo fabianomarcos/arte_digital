@@ -16,6 +16,8 @@ export interface NFTEdition {
 export interface NFT {
   id: string
   name: string
+  rating: number
+  reviewsCount: number
   description: string
   image: string
   images?: string[]
