@@ -1,6 +1,7 @@
 import type {
   NFTCategory,
   NFTNetwork,
+  NFTSort,
 } from '@/features/marketplace/types/marketplace'
 
 export interface NFTAttribute {
@@ -47,4 +48,37 @@ export interface NFT {
   contractAddress?: string
   tokenId?: string
   royaltyPercentage?: number
+}
+
+export interface NFTFilters {
+  categories: NFTCategory[]
+  networks: NFTNetwork[]
+  minPrice: number | null
+  maxPrice: number | null
+  sort: NFTSort
+  page: number
+  limit: number
+}
+
+export interface NFTResponse {
+  items: NFT[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+export interface NFT {
+  id: string
+  name: string
+  description: string
+  image: string
+  price: number
+  currency: 'ETH' | 'MATIC' | 'SOL'
+  badge: string | null
+  isFeatured?: boolean
+  collection: {
+    id: string
+    name: string
+  }
 }

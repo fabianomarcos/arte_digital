@@ -1,6 +1,6 @@
 import { api } from '@/app/lib/axios'
 
-import type { NFTFilters, NFTResponse, NFT } from '../types/nft'
+import type { NFT, NFTFilters, NFTResponse } from '../types/nft'
 
 export const nftService = {
   async getAll(

@@ -60,7 +60,7 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
             className="overflow-hidden rounded-lg border border-border/60 bg-card"
           >
             <Link
-              to="/nft/$nftId"
+              to="/marketplace/nft/$nftId"
               search={search}
               params={{ nftId: nft.id }}
               className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

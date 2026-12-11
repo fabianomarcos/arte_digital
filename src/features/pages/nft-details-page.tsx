@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/layouts/breadcrumbs'
 
 export function NftDetailsPage() {
   const { nftId } = useParams({
-    from: '/_marketplace/nft/$nftId',
+    from: '/_marketplace/marketplace/nft/$nftId',
   })
 
   const search = useSearch({
@@ -78,7 +78,7 @@ export function NftDetailsPage() {
         <span aria-current="page">{nft.name}</span>
       </nav>
 
-      <section className="grid gap-8 md:grid-cols-2">
+      {/*<section className="grid gap-8 md:grid-cols-2">
         <div>
           <img
             src={nft.image}
@@ -130,7 +130,7 @@ export function NftDetailsPage() {
             Comprar
           </button>
         </div>
-      </section>
+      </section>*/}
     </main>
   )
 }

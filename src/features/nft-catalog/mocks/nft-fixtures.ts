@@ -9,6 +9,10 @@ function generateRandomReview() {
   return {
     rating: Number((Math.random() * 2 + 3).toFixed(1)),
     reviewsCount: Math.floor(Math.random() * 490) + 10,
+    edition: {
+      total: Math.floor(Math.random() * 1001),
+      available: Math.floor(Math.random() * 101),
+    },
   }
 }
 
@@ -36,11 +40,7 @@ export const nftFixtures: NFT[] = [
     createdAt: '2026-10-10T10:00:00Z',
     network: 'Ethereum',
     badge: 'Oferta especial',
-    edition: {
-      total: 150,
-      available: 18,
-    },
-    images: [monkey_1, monkey_2, monkey_3, monkey_4],
+    images: [monkey_1, monkey_1, monkey_1, monkey_1],
     attributes: [
       { traitType: 'Olhos', value: 'Esmeralda' },
       { traitType: 'Raridade', value: 'Raro' },
@@ -73,6 +73,11 @@ export const nftFixtures: NFT[] = [
     createdAt: '2026-10-12T12:00:00Z',
     network: 'Ethereum',
     badge: 'Oferta especial',
+    edition: {
+      total: 120,
+      available: 15,
+    },
+    images: [monkey_2, monkey_2, monkey_2, monkey_2],
   },
   {
     id: 'nft-003',
@@ -81,6 +86,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
+    images: [monkey_3, monkey_3, monkey_3, monkey_3],
     price: 2.4,
     currency: 'MATIC',
     creator: {
@@ -105,6 +111,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
+    images: [monkey_4, monkey_4, monkey_4, monkey_4],
     price: 4.4,
     currency: 'MATIC',
     creator: {
@@ -129,6 +136,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
+    images: [monkey_5, monkey_5, monkey_5, monkey_5],
     price: 6.4,
     currency: 'MATIC',
     creator: {
@@ -153,6 +161,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_1,
+    images: [monkey_1, monkey_1, monkey_1, monkey_1],
     price: 1.25,
     currency: 'ETH',
     creator: {
@@ -177,6 +186,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_2,
+    images: [monkey_2, monkey_2, monkey_2, monkey_2],
     price: 0.85,
     currency: 'ETH',
     creator: {
@@ -201,6 +211,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
+    images: [monkey_3, monkey_3, monkey_3, monkey_3],
     price: 2.4,
     currency: 'MATIC',
     creator: {
@@ -225,6 +236,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
+    images: [monkey_4, monkey_4, monkey_4, monkey_4],
     price: 4.4,
     currency: 'MATIC',
     creator: {
@@ -249,6 +261,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
+    images: [monkey_5, monkey_5, monkey_5, monkey_5],
     price: 6.4,
     currency: 'MATIC',
     creator: {
@@ -273,6 +286,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_1,
+    images: [monkey_1, monkey_1, monkey_1, monkey_1],
     price: 1.25,
     currency: 'ETH',
     creator: {
@@ -297,6 +311,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_2,
+    images: [monkey_2, monkey_2, monkey_2, monkey_2],
     price: 0.85,
     currency: 'ETH',
     creator: {
@@ -321,6 +336,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_3,
+    images: [monkey_3, monkey_3, monkey_3, monkey_3],
     price: 2.4,
     currency: 'MATIC',
     creator: {
@@ -345,6 +361,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_4,
+    images: [monkey_4, monkey_4, monkey_4, monkey_4],
     price: 4.4,
     currency: 'MATIC',
     creator: {
@@ -369,6 +386,7 @@ export const nftFixtures: NFT[] = [
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
     image: monkey_5,
+    images: [monkey_5, monkey_5, monkey_5, monkey_5],
     price: 6.4,
     currency: 'MATIC',
     creator: {
