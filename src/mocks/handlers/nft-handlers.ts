@@ -5,7 +5,7 @@ import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
 
 export const nftHandlers = [
   http.get('/api/nfts', async ({ request }) => {
-    await delay(2000)
+    await delay(2500)
     const url = new URL(request.url)
     const params = url.searchParams
 
