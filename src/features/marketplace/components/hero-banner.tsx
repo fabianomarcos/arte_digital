@@ -49,6 +49,7 @@ const INTERVAL = 6000
 export function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
+
   const activeBanner = banners[activeIndex]
 
   const [isPaused, setIsPaused] = useState(() => {
@@ -60,9 +61,7 @@ export function HeroBanner() {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const handleMotionPreference = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setIsPaused(true)
-      }
+      setIsPaused(event.matches)
     }
 
     mediaQuery.addEventListener('change', handleMotionPreference)
@@ -104,48 +103,74 @@ export function HeroBanner() {
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsPaused(true)}
       className="
-        relative overflow-hidden rounded-xl
-        bg-bg pb-14 pl-10
+        relative overflow-hidden rounded-xl bg-bg
+        pb-14 pl-10 sm:px-6 sm:py-7
       "
     >
       <div
-        className="flex justify-between"
+        className="
+          flex flex-col gap-6
+          md:flex-row md:items-center md:justify-between
+          md:gap-8
+        "
         aria-live={isPaused ? 'polite' : 'off'}
         aria-atomic="true"
       >
-        <div className="flex flex-1 flex-col justify-center items-start gap-8">
-          <span className="text-sm font-medium text-fg-accent">
+        {/* Conteúdo */}
+        <div
+          className="
+            flex min-w-0 flex-1 flex-col items-start
+            gap-4 sm:gap-5 lg:gap-6
+          "
+        >
+          <span className="text-xs font-medium text-fg-accent sm:text-sm">
             {activeBanner.eyebrow}
           </span>
 
-          <h1
+          <div className="space-y-1">
+            <h1
+              className="
+                max-w-xl text-2xl font-bold font-heading
+                uppercase leading-tight text-fg
+                sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl
+              "
+            >
+              {activeBanner.title}
+            </h1>
+
+            <p
+              className="
+                max-w-xl text-2xl font-bold font-heading
+                uppercase leading-tight text-fg
+                sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl
+              "
+            >
+              {activeBanner.title_2}
+            </p>
+          </div>
+
+          <p
             className="
-              max-w-xl text-3xl font-bold font-heading
-              uppercase leading-2 text-fg
-              sm:text-4xl
+              max-w-lg text-xs leading-relaxed text-fg-secondary
+              sm:text-sm md:max-w-md
             "
           >
-            {activeBanner.title}
-          </h1>
-
-          <h1
-            className="
-              max-w-xl text-3xl font-bold font-heading
-              uppercase leading- text-fg
-              sm:text-4xl
-            "
-          >
-            {activeBanner.title_2}
-          </h1>
-
-          <span className="max-w-md text-sm leading-relaxed text-fg-secondary">
             {activeBanner.description}
-          </span>
+          </p>
 
           <LinkButton to="/marketplace">{activeBanner.buttonText}</LinkButton>
         </div>
 
-        <div className="w-full max-w-100 max-h-100 overflow-hidden rounded-xl">
+        {/* Imagem */}
+        <div
+          className="
+            relative mx-auto w-full max-w-[280px]
+            overflow-hidden rounded-xl
+            sm:max-w-[340px]
+            md:mx-0 md:w-[42%] md:max-w-[380px]
+            lg:max-w-[440px]
+          "
+        >
           <img
             key={activeBanner.id}
             src={activeBanner.image}
@@ -153,14 +178,19 @@ export function HeroBanner() {
             fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
             className="
               aspect-square w-full object-cover
-              motion-safe:animate-in
-              motion-safe:fade-in
+              motion-safe:animate-in motion-safe:fade-in
             "
           />
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+      {/* Controles */}
+      <div
+        className="
+          mt-6 flex flex-wrap items-center justify-between
+          gap-3 sm:mt-8
+        "
+      >
         <div
           className="flex items-center gap-2"
           aria-label="Controles do carrossel"
@@ -204,6 +234,7 @@ export function HeroBanner() {
           </Button>
         </div>
 
+        {/* Indicadores */}
         <div
           className="flex items-center gap-2"
           role="group"
@@ -229,7 +260,7 @@ export function HeroBanner() {
           ))}
         </div>
 
-        <span className="text-xs text-fg-muted" aria-hidden="true">
+        <span className="text-xs tabular-nums text-fg-muted" aria-hidden="true">
           {activeIndex + 1} / {banners.length}
         </span>
       </div>
