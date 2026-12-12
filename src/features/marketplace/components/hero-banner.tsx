@@ -104,7 +104,7 @@ export function HeroBanner() {
       onFocus={() => setIsPaused(true)}
       className="
         relative overflow-hidden rounded-xl bg-bg
-        pb-14 pl-10 sm:px-6 sm:py-7
+        lg:pb-14 lg:pl-10 sm:px-6 sm:py-7
       "
     >
       <div
@@ -116,7 +116,6 @@ export function HeroBanner() {
         aria-live={isPaused ? 'polite' : 'off'}
         aria-atomic="true"
       >
-        {/* Conteúdo */}
         <div
           className="
             flex min-w-0 flex-1 flex-col items-start
@@ -161,12 +160,10 @@ export function HeroBanner() {
           <LinkButton to="/marketplace">{activeBanner.buttonText}</LinkButton>
         </div>
 
-        {/* Imagem */}
         <div
           className="
-            relative mx-auto w-full max-w-[280px]
+            relative mx-auto w-full
             overflow-hidden rounded-xl
-            sm:max-w-[340px]
             md:mx-0 md:w-[42%] md:max-w-[380px]
             lg:max-w-[440px]
           "
@@ -184,7 +181,6 @@ export function HeroBanner() {
         </div>
       </div>
 
-      {/* Controles */}
       <div
         className="
           mt-6 flex flex-wrap items-center justify-between
@@ -234,7 +230,6 @@ export function HeroBanner() {
           </Button>
         </div>
 
-        {/* Indicadores */}
         <div
           className="flex items-center gap-2"
           role="group"
