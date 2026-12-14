@@ -60,6 +60,8 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
               to="/marketplace/nft/$nftId"
               search={search}
               params={{ nftId: nft.id }}
+              data-testid="nft-card-link"
+              data-nft-id={nft.id}
               className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Ver detalhes de ${nft.name}`}
             >
@@ -67,15 +69,24 @@ export function NFTGrid({ filters, onPageChange }: NFTGridProps) {
                 src={nft.image}
                 alt={nft.name}
                 loading="lazy"
+                data-testid="nft-card-image"
                 className="aspect-square w-full object-cover"
               />
 
               <div className="space-y-2 p-4">
-                <h3 className="font-semibold text-fg">{nft.name}</h3>
+                <h3
+                  data-testid="nft-card-name"
+                  className="font-semibold text-fg"
+                >
+                  {nft.name}
+                </h3>
 
                 <p className="text-sm text-fg-muted">{nft.collection.name}</p>
 
-                <p className="text-sm font-semibold text-primary">
+                <p
+                  data-testid="nft-card-price"
+                  className="text-sm font-semibold text-primary"
+                >
                   {nft.price} {nft.currency}
                 </p>
               </div>
