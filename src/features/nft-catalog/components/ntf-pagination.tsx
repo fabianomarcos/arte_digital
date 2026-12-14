@@ -54,6 +54,7 @@ export function NftPagination({
               <PaginationLink
                 href={`?page=${pageNumber}`}
                 isActive={pageNumber === page}
+                aria-current={pageNumber === page ? 'page' : undefined}
                 onClick={(event) => {
                   event.preventDefault()
                   onPageChange(pageNumber)
