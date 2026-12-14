@@ -5,13 +5,15 @@ import monkey_3 from '@/assets/images/monkey_3.png'
 import monkey_4 from '@/assets/images/monkey_4.png'
 import monkey_5 from '@/assets/images/monkey_5.png'
 
-function generateRandomReview() {
+function generateReview(seed: number) {
+  const total = 100 + ((seed * 53) % 901)
+
   return {
-    rating: Number((Math.random() * 2 + 3).toFixed(1)),
-    reviewsCount: Math.floor(Math.random() * 490) + 10,
+    rating: Number((3 + ((seed * 7) % 21) / 10).toFixed(1)),
+    reviewsCount: 10 + ((seed * 37) % 490),
     edition: {
-      total: Math.floor(Math.random() * 1001),
-      available: Math.floor(Math.random() * 101),
+      total,
+      available: (seed * 17) % (Math.min(total, 100) + 1),
     },
   }
 }
@@ -19,7 +21,7 @@ function generateRandomReview() {
 export const nftFixtures: NFT[] = [
   {
     id: 'nft-001',
-    ...generateRandomReview(),
+    ...generateReview(1),
     name: 'Golden Abstract',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -35,10 +37,10 @@ export const nftFixtures: NFT[] = [
       id: 'collection-001',
       name: 'Abstract World',
     },
-    category: 'Art',
+    category: 'digital-art',
     isFavorite: false,
     createdAt: '2026-10-10T10:00:00Z',
-    network: 'Ethereum',
+    network: 'ethereum',
     badge: 'Oferta especial',
     images: [monkey_1, monkey_1, monkey_1, monkey_1],
     attributes: [
@@ -52,7 +54,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-002',
-    ...generateRandomReview(),
+    ...generateReview(2),
     name: 'Digital Dreams',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -68,10 +70,10 @@ export const nftFixtures: NFT[] = [
       id: 'collection-002',
       name: 'Digital Dreams',
     },
-    category: 'Art',
+    category: 'digital-art',
     isFavorite: true,
     createdAt: '2026-10-12T12:00:00Z',
-    network: 'Ethereum',
+    network: 'ethereum',
     badge: 'Oferta especial',
     edition: {
       total: 120,
@@ -81,7 +83,7 @@ export const nftFixtures: NFT[] = [
   },
   {
     id: 'nft-003',
-    ...generateRandomReview(),
+    ...generateReview(3),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -98,15 +100,15 @@ export const nftFixtures: NFT[] = [
       id: 'collection-003',
       name: 'Cyber Collection',
     },
-    category: 'Collectibles',
+    category: 'collectibles',
     isFavorite: false,
     createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
+    network: 'polygon',
     badge: 'Oferta especial',
   },
   {
     id: 'nft-004',
-    ...generateRandomReview(),
+    ...generateReview(4),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -123,15 +125,15 @@ export const nftFixtures: NFT[] = [
       id: 'collection-003',
       name: 'Cyber Collection',
     },
-    category: 'Collectibles',
+    category: 'collectibles',
     isFavorite: false,
     createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
+    network: 'polygon',
     badge: null,
   },
   {
     id: 'nft-005',
-    ...generateRandomReview(),
+    ...generateReview(5),
     name: 'Cyber Monkey',
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
@@ -148,265 +150,14 @@ export const nftFixtures: NFT[] = [
       id: 'collection-003',
       name: 'Cyber Collection',
     },
-    category: 'Collectibles',
+    category: 'collectibles',
     isFavorite: false,
     createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
+    network: 'polygon',
     badge: null,
   },
-  {
-    id: 'nft-006',
-    ...generateRandomReview(),
-    name: 'Golden Abstract',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_1,
-    images: [monkey_1, monkey_1, monkey_1, monkey_1],
-    price: 1.25,
-    currency: 'ETH',
-    creator: {
-      id: 'creator-001',
-      name: 'Lucas Art',
-      avatar: 'https://i.pravatar.cc/150?img=12',
-    },
-    collection: {
-      id: 'collection-001',
-      name: 'Abstract World',
-    },
-    category: 'Art',
-    isFavorite: false,
-    createdAt: '2026-10-10T10:00:00Z',
-    network: 'Ethereum',
-    badge: null,
-  },
-  {
-    id: 'nft-007',
-    ...generateRandomReview(),
-    name: 'Digital Dreams',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_2,
-    images: [monkey_2, monkey_2, monkey_2, monkey_2],
-    price: 0.85,
-    currency: 'ETH',
-    creator: {
-      id: 'creator-002',
-      name: 'Marina Studio',
-      avatar: 'https://i.pravatar.cc/150?img=47',
-    },
-    collection: {
-      id: 'collection-002',
-      name: 'Digital Dreams',
-    },
-    category: 'Art',
-    isFavorite: true,
-    createdAt: '2026-10-12T12:00:00Z',
-    network: 'Ethereum',
-    badge: 'Oferta especial',
-  },
-  {
-    id: 'nft-008',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_3,
-    images: [monkey_3, monkey_3, monkey_3, monkey_3],
-    price: 2.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-003',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-  {
-    id: 'nft-009',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_4,
-    images: [monkey_4, monkey_4, monkey_4, monkey_4],
-    price: 4.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-004',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-  {
-    id: 'nft-010',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_5,
-    images: [monkey_5, monkey_5, monkey_5, monkey_5],
-    price: 6.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-003',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-  {
-    id: 'nft-011',
-    ...generateRandomReview(),
-    name: 'Golden Abstract',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_1,
-    images: [monkey_1, monkey_1, monkey_1, monkey_1],
-    price: 1.25,
-    currency: 'ETH',
-    creator: {
-      id: 'creator-001',
-      name: 'Lucas Art',
-      avatar: 'https://i.pravatar.cc/150?img=12',
-    },
-    collection: {
-      id: 'collection-001',
-      name: 'Abstract World',
-    },
-    category: 'Art',
-    isFavorite: false,
-    createdAt: '2026-10-10T10:00:00Z',
-    network: 'Ethereum',
-    badge: null,
-  },
-  {
-    id: 'nft-012',
-    ...generateRandomReview(),
-    name: 'Digital Dreams',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_2,
-    images: [monkey_2, monkey_2, monkey_2, monkey_2],
-    price: 0.85,
-    currency: 'ETH',
-    creator: {
-      id: 'creator-002',
-      name: 'Marina Studio',
-      avatar: 'https://i.pravatar.cc/150?img=47',
-    },
-    collection: {
-      id: 'collection-002',
-      name: 'Digital Dreams',
-    },
-    category: 'Art',
-    isFavorite: true,
-    createdAt: '2026-10-12T12:00:00Z',
-    network: 'Ethereum',
-    badge: null,
-  },
-  {
-    id: 'nft-013',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_3,
-    images: [monkey_3, monkey_3, monkey_3, monkey_3],
-    price: 2.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-003',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-  {
-    id: 'nft-014',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_4,
-    images: [monkey_4, monkey_4, monkey_4, monkey_4],
-    price: 4.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-004',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-  {
-    id: 'nft-015',
-    ...generateRandomReview(),
-    name: 'Cyber Monkey',
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na Ethereum, com arte desbloqueável e acesso para colecionadores.',
-    image: monkey_5,
-    images: [monkey_5, monkey_5, monkey_5, monkey_5],
-    price: 6.4,
-    currency: 'MATIC',
-    creator: {
-      id: 'creator-003',
-      name: 'NFT Factory',
-      avatar: 'https://i.pravatar.cc/150?img=33',
-    },
-    collection: {
-      id: 'collection-003',
-      name: 'Cyber Collection',
-    },
-    category: 'Collectibles',
-    isFavorite: false,
-    createdAt: '2026-10-15T14:00:00Z',
-    network: 'Polygon',
-    badge: null,
-  },
-
-  ...Array.from({ length: 85 }, (_, index): NFT => {
-    const tokenNumber = index + 16
+  ...Array.from({ length: 95 }, (_, index): NFT => {
+    const tokenNumber = index + 6
     const id = `nft-${String(tokenNumber).padStart(3, '0')}`
 
     const imagePool = [monkey_1, monkey_2, monkey_3, monkey_4, monkey_5]
@@ -423,8 +174,8 @@ export const nftFixtures: NFT[] = [
           name: 'Lucas Art',
           avatar: 'https://i.pravatar.cc/150?img=12',
         },
-        category: 'Art' as const,
-        network: 'Ethereum' as const,
+        category: 'digital-art' as const,
+        network: 'ethereum' as const,
         currency: 'ETH' as const,
         basePrice: 0.75,
       },
@@ -437,8 +188,8 @@ export const nftFixtures: NFT[] = [
           name: 'Marina Studio',
           avatar: 'https://i.pravatar.cc/150?img=47',
         },
-        category: 'Art' as const,
-        network: 'Ethereum' as const,
+        category: 'digital-art' as const,
+        network: 'ethereum' as const,
         currency: 'ETH' as const,
         basePrice: 0.45,
       },
@@ -451,8 +202,8 @@ export const nftFixtures: NFT[] = [
           name: 'NFT Factory',
           avatar: 'https://i.pravatar.cc/150?img=33',
         },
-        category: 'Collectibles' as const,
-        network: 'Polygon' as const,
+        category: 'collectibles' as const,
+        network: 'polygon' as const,
         currency: 'MATIC' as const,
         basePrice: 1.2,
       },
@@ -467,7 +218,7 @@ export const nftFixtures: NFT[] = [
 
     return {
       id,
-      ...generateRandomReview(),
+      ...generateReview(tokenNumber),
 
       name: `${selectedCollection.itemName} #${String(tokenNumber).padStart(3, '0')}`,
       description,

@@ -6,6 +6,7 @@ import { router } from '@/app/router'
 import { AppProviders } from '@/app/providers/app-provider'
 
 import './index.css'
+import type { E2EScenario } from './mocks/e2e-scenarios'
 
 async function enableMocking() {
   const shouldEnableMocks =
@@ -15,9 +16,8 @@ async function enableMocking() {
 
   const { worker, configureE2EScenario } = await import('@/mocks/browser')
 
-  // Cenários E2E disponíveis somente no ambiente de desenvolvimento.
   if (import.meta.env.DEV) {
-    const scenario = sessionStorage.getItem('__E2E_SCENARIO__')
+    const scenario = sessionStorage.getItem('__E2E_SCENARIO__') as E2EScenario
 
     configureE2EScenario(scenario)
 

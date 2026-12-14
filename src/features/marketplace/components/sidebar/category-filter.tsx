@@ -38,6 +38,7 @@ export function CategoryFilter({
             <span className="flex min-w-0 items-center gap-2">
               <input
                 type="checkbox"
+                aria-label={option.name}
                 checked={checked}
                 onChange={() => toggleCategory(option.id)}
                 className="size-3.5 shrink-0 accent-primary

@@ -62,8 +62,13 @@ export function NftCatalogSection({
   function clearFilters() {
     void navigate({
       search: (previous) => ({
-        ...previous,
         ...DEFAULT_FILTERS,
+        ...previous,
+        categories: [],
+        networks: [],
+        minPrice: DEFAULT_FILTERS.minPrice,
+        maxPrice: DEFAULT_FILTERS.maxPrice,
+        page: 1,
       }),
     })
   }

@@ -35,6 +35,7 @@ export function NetworkFilter({
           <span className="flex items-center gap-2">
             <input
               type="checkbox"
+              aria-label={option.name}
               checked={selected.includes(option.id)}
               onChange={() => toggleNetwork(option.id)}
               className="size-3.5 accent-primary

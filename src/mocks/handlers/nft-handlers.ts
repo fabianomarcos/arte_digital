@@ -3,9 +3,32 @@ import { http, HttpResponse, delay } from 'msw'
 import { featuredNftMock, nftsMock } from '../data/nfts'
 import type { NFTCatalogTab } from '@/features/nft-catalog/types/nft'
 
+function parseArrayParam(params: URLSearchParams, key: string): string[] {
+  const values = [...params.getAll(key), ...params.getAll(`${key}[]`)]
+
+  return values.flatMap((value) => {
+    try {
+      const parsed: unknown = JSON.parse(value)
+
+      if (Array.isArray(parsed)) {
+        return parsed.filter((item): item is string => typeof item === 'string')
+      }
+
+      if (typeof parsed === 'string') {
+        return [parsed]
+      }
+
+      return []
+    } catch {
+      return [value]
+    }
+  })
+}
+
 export const nftHandlers = [
   http.get('/api/nfts', async ({ request }) => {
     await delay(2500)
+
     const url = new URL(request.url)
     const params = url.searchParams
 
@@ -17,15 +40,8 @@ export const nftHandlers = [
         : 'trending'
     }
 
-    const categories = [
-      ...params.getAll('categories'),
-      ...params.getAll('categories[]'),
-    ]
-
-    const networks = [
-      ...params.getAll('networks'),
-      ...params.getAll('networks[]'),
-    ]
+    const categories = parseArrayParam(params, 'categories')
+    const networks = parseArrayParam(params, 'networks')
 
     const minPrice = Number(params.get('minPrice') ?? 0)
     const maxPriceParam = params.get('maxPrice')
